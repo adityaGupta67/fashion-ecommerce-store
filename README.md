@@ -1,0 +1,264 @@
+Fashion E-Commerce Store
+
+A full-stack fashion e-commerce web application built with (FastAPI, React, MySQL, and SQLAlchemy). The application provides product browsing, authentication, shopping cart management, checkout, order tracking, wishlists, product reviews, and measurement-based size recommendations.
+
+Features
+
+ Customer Features
+- User Authentication: Register, log in, and access protected features using JWT authentication.
+- Product Catalog: Browse products by category, search products, and filter by price.
+- Product Variants: Select available sizes and colours for products.
+- Shopping Cart: Add products, update quantities, and remove items.
+- Checkout: Place orders using Cash on Delivery or simulated online payment.
+- Order Management: View order history, order details, and delivery status.
+- Wishlist: Save favourite products and manage the wishlist.
+- Product Reviews: Submit ratings and reviews and view customer feedback.
+- Size Recommendation: Receive rule-based size suggestions using body measurements.
+
+Admin Features
+- Access role-protected administrative functionality.
+- Manage order processing through status updates.
+- Update eligible orders through the supported order workflow.
+
+ Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React 19, Vite, JavaScript |
+| UI | Bootstrap 5, Bootstrap Icons, CSS |
+| Backend | Python, FastAPI |
+| Database | MySQL |
+| ORM | SQLAlchemy |
+| Migrations | Alembic |
+| Validation | Pydantic |
+| Authentication | JWT, OAuth2 bearer authentication |
+| Password Security | Argon2 |
+| Package Management | uv, npm |
+
+ Project Structure
+
+fashion-ecommerce-store/
+│
+├── app/
+│   ├── core/             # Configuration, security and dependencies
+│   ├── db/               # Database connection and base
+│   ├── models/           # SQLAlchemy models
+│   ├── routers/          # FastAPI API routes
+│   ├── schemas/          # Pydantic schemas
+│   └── services/         # Business logic
+│
+├── frontend/
+│   ├── public/
+│   └── src/
+│       ├── components/   # React components
+│       ├── services/     # API integration
+│       └── assets/
+│
+├── migrations/           # Alembic migration files
+├── tests/                # Backend tests
+├── .env.example          # Environment variable template
+├── alembic.ini
+├── main.py
+├── pyproject.toml
+└── README.md
+
+
+ Getting Started
+
+ Prerequisites
+
+Install the following before running the project:
+
+- Python 3.14 or compatible version meeting the project's Python requirement
+- Node.js and npm
+- MySQL Server
+- [uv](https://docs.astral.sh/uv/)
+
+ 1. Clone the Repository
+
+git clone https://github.com/adityaGupta67/fashion-ecommerce-store.git
+cd fashion-ecommerce-store
+
+
+ 2. Configure the MySQL Database
+
+Start MySQL and create the project database:
+
+sql
+CREATE DATABASE fashion_store_api;
+
+
+ 3. Configure Environment Variables
+
+Create a `.env` file in the project root:
+
+env
+DB_USER=your_mysql_username
+DB_PASSWORD=your_mysql_password
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_NAME=fashion_store_api
+
+SECRET_KEY=your_secure_secret_key
+ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=30
+
+
+Generate a strong secret key for your local environment. Never commit your actual `.env` file or credentials to GitHub.
+
+ 4. Install Backend Dependencies
+
+bash
+uv sync
+
+
+ 5. Apply Database Migrations
+
+bash
+uv run alembic upgrade head
+
+ 6. Start the FastAPI Backend
+
+bash
+uv run uvicorn app.main:app --reload
+
+
+Backend:
+
+text
+http://127.0.0.1:8000
+
+
+Interactive API documentation:
+
+text
+http://127.0.0.1:8000/docs
+
+
+ 7. Install Frontend Dependencies
+
+Open a new terminal:
+
+bash
+cd frontend
+npm install
+
+
+ 8. Start the React Frontend
+
+bash
+npm run dev
+
+
+Open the local URL displayed by Vite in your terminal, usually:
+
+text
+http://localhost:5173
+
+
+Keep both the backend and frontend development servers running while using the application.
+
+ API Overview
+
+The backend exposes REST API endpoints for the application's main features.
+
+| Module | Endpoint prefix | Purpose |
+|---|---|---|
+| Authentication | `/auth` | Registration and login |
+| Categories | `/categories` | Product categories |
+| Products | `/products` | Product catalog |
+| Product Variants | `/product-variants` | Size and colour variants |
+| Cart | `/cart` | Shopping cart |
+| Orders | `/orders` | Checkout and order management |
+| Payments | `/payments` | Simulated payment processing |
+| Wishlist | `/wishlist` | Saved products |
+| Reviews | `/reviews` | Product ratings and reviews |
+| Size Recommendations | `/size-recommendations` | Measurement-based size suggestions |
+
+Explore the complete API documentation at `/docs` after starting the backend.
+
+ Important Implementation Notes
+
+- Authentication uses JWT-based bearer tokens and role-based access control.
+- Passwords are securely hashed using Argon2.
+- Customer order access is restricted to the authenticated owner.
+- Order cancellation and checkout include inventory handling.
+- Size recommendations use an explainable, rule-based approach; they are not generated by a trained machine learning model.
+- Online payments are simulated for demonstration purposes. No real payment gateway is integrated.
+
+ Screenshots
+
+Screenshots of the application will be added here.
+
+Suggested screenshots:
+- Storefront and product catalog
+- Product details and variant selection
+- Login and registration
+- Shopping cart
+- Checkout and payment simulation
+- My Orders and order tracking
+- Admin order management
+- Size recommendation
+
+ Future Improvements
+
+- Integrate a real payment gateway.
+- Deploy the frontend and backend.
+- Add automated test coverage for critical workflows.
+- Improve product discovery and filtering.
+- Add production-grade logging and monitoring.
+
+Author
+
+Aditya Gupta
+
+- GitHub: [adityaGupta67](https://github.com/adityaGupta67)
+- Project Repository: [Fashion E-Commerce Store](https://github.com/adityaGupta67/fashion-ecommerce-store)
+
+---
+
+This project was developed as a full-stack fashion e-commerce application to practise backend API development, frontend integration, database design, authentication, and end-to-end application workflows.
+
+
+
+ Application Screenshots
+
+The following screenshots demonstrate the main features of the Fashion E-Commerce Store.
+
+ 1. Homepage
+
+![Homepage View 1](docs/screenshots/01-homepage/Screenshot%202026-12-17%20181814.png)
+
+![Homepage View 2](docs/screenshots/01-homepage/Screenshot%202026-12-17%20183736.png)
+
+![Homepage View 3](docs/screenshots/01-homepage/Screenshot%202026-12-17%20183751.png)
+
+ 2. Authentication
+
+![Authentication View 1](docs/screenshots/02-authentication/Screenshot%202026-12-17%20184909.png)
+
+![Authentication View 2](docs/screenshots/02-authentication/Screenshot%202026-12-17%20184915.png)
+
+ 3. Product Catalog
+
+![Product Catalog](docs/screenshots/03-product-catalog/Screenshot%202026-12-17%20185039.png)
+
+ 4. Cart and Checkout
+
+![Shopping Cart](docs/screenshots/05-cart-checkout/Screenshot%202026-12-17%20183805.png)
+
+![Checkout](docs/screenshots/05-cart-checkout/Screenshot%202026-12-17%20184053.png)
+
+ 5. Wishlist
+
+![Wishlist](docs/screenshots/07-wishlist/Screenshot%202026-12-17%20185055.png)
+
+ 6. Orders
+
+![Customer Orders](docs/screenshots/06-orders/Screenshot%202026-12-17%20184018.png)
+
+ 7. Admin Dashboard
+
+![Admin Dashboard](docs/screenshots/08-admin/Screenshot%202026-12-17%20184146.png)
+
+
